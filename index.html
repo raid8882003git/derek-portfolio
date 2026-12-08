@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derek — Product portfolio</title>
+  <meta name="description" content="Derek's product portfolio: websites and apps designed and built in Cursor, with a screenshot and a short note for each.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Public+Sans:ital,wght@0,400;0,560;0,650;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f0e7;
+      --ink: #1c1915;
+      --muted: #5f584e;
+      --line: #ddd4c6;
+      --accent: #8c3d2f;
+      --card: #fffdf8;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.6 "Public Sans", "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 28px;
+    }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(64px, 10vw, 112px);
+      font-weight: 560;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+    }
+
+    .role {
+      margin: 14px 0 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 560;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      max-width: 62ch;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .contact {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      font-weight: 650;
+    }
+
+    .contact a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 8px 0 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    article {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+      gap: 36px 56px;
+      align-items: center;
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    article.wide {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 28px;
+    }
+
+    .copy h2 {
+      margin: 8px 0 12px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 560;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .copy p:last-child {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--ink);
+    }
+
+    article.wide .copy p:last-child { max-width: 68ch; }
+
+    figure { margin: 0; }
+
+    article.phone figure,
+    article.popup figure { justify-self: end; }
+
+    article.phone img { width: min(100%, 340px); }
+
+    article.popup img { width: min(100%, 360px); }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      background: #161411;
+      box-shadow: 0 18px 40px rgba(28, 25, 21, 0.14);
+    }
+
+    footer {
+      padding: 36px 0 64px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      header { padding-top: 40px; }
+      article,
+      article.wide {
+        grid-template-columns: 1fr;
+        padding: 48px 0;
+      }
+      article.phone figure,
+      article.popup figure { justify-self: start; }
+      article figure { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="kicker">Portfolio · CV</p>
+      <h1>Derek</h1>
+      <p class="role">Product Manager</p>
+      <p class="lead">This page is the CV. It collects the websites and apps I designed and built in Cursor. Each piece has a screenshot from the real product and a short note on what it is for.</p>
+      <p class="contact">
+        <a href="https://github.com/raid8882003git">GitHub</a>
+        <a href="#work">11 products</a>
+      </p>
+    </header>
+
+    <nav id="work" aria-label="Products">
+      <a href="#screen-control">Screen Control</a>
+      <a href="#invoice-bookkeeper">Invoice Bookkeeper</a>
+      <a href="#stock-desk">Stock Desk</a>
+      <a href="#paper-trader">Paper Trader</a>
+      <a href="#equity-dashboard">Equity Dashboard</a>
+      <a href="#residual-ink">Residual Ink</a>
+      <a href="#mahjong">Mahjong</a>
+      <a href="#hotel-bank">Hotel Bank</a>
+      <a href="#storyteller">Storyteller</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#edge-history">History Cleaner</a>
+    </nav>
+
+    <main>
+      <article class="wide" id="screen-control">
+        <figure>
+          <img src="images/screen-control.png" alt="Screen control console listing 200 retail screens, with online status and the image each one is showing.">
+        </figure>
+        <div class="copy">
+          <p class="meta">01 · Web</p>
+          <h2>Screen Control</h2>
+          <p>A console for 200 retail screens. Every screen shows one image at a time. The desk shows what is live, which screens are online, and lets an operator change one screen or a whole batch. Changes can also be scheduled. The sample locations are Hong Kong Samsung stores and major electronics retailers. The data on screen is a demonstration.</p>
+        </div>
+      </article>
+
+      <article class="wide" id="invoice-bookkeeper">
+        <figure>
+          <img src="images/invoice-bookkeeper.png" alt="Invoice Bookkeeper page with upload areas for a handwritten daily book and for invoices.">
+        </figure>
+        <div class="copy">
+          <p class="meta">02 · Web</p>
+          <h2>Invoice Bookkeeper</h2>
+          <p>Drop invoice files into one folder, or upload them on the page. The app reads PDFs and photos, writes the debit and credit lines, and downloads an Excel workbook. A handwritten notebook can be turned into a daily book. Figures the model cannot read clearly are marked so a person can check them.</p>
+        </div>
+      </article>
+
+      <article class="wide" id="stock-desk">
+        <figure>
+          <img src="images/stock-desk.png" alt="Stock Desk with Hong Kong and US session hours, a local model status, and paper-trading controls.">
+        </figure>
+        <div class="copy">
+          <p class="meta">03 · Web</p>
+          <h2>Stock Desk</h2>
+          <p>A paper-trading desk for Hong Kong and US market hours. Quotes come from Futu OpenD and news comes from Yahoo. A local model writes a seven-part note: the trade idea, technicals, news, a backtest, portfolio risk, a journal, and the plan for the day. When auto-trading is on, the model decides and the app places a simulated order at the live price.</p>
+        </div>
+      </article>
+
+      <article class="wide" id="paper-trader">
+        <figure>
+          <img src="images/paper-trader.png" alt="US Paper Trader showing a simulated cash balance, profit and loss, and scan controls.">
+        </figure>
+        <div class="copy">
+          <p class="meta">04 · Web</p>
+          <h2>US Paper Trader</h2>
+          <p>A virtual trading account that scans for short-term setups and lets a local model decide the trades. Separate books cover US stocks, Hong Kong options, US options, and a named short-term list. The page keeps the cash balance, open positions, and a history of every fill, with profit and loss worked out when a position is sold.</p>
+        </div>
+      </article>
+
+      <article class="wide" id="equity-dashboard">
+        <figure>
+          <img src="images/equity-dashboard.png" alt="US Equity Dashboard with the morning and evening briefings for one trading day.">
+        </figure>
+        <div class="copy">
+          <p class="meta">05 · Web</p>
+          <h2>US Equity Dashboard</h2>
+          <p>A local board for a twice-daily US equity briefing. At 08:30 and 21:00 Hong Kong time it picks up the latest report and places the two sessions side by side. The trading day can be stepped through from the date control. The page refreshes on its own while the source conversation stays open.</p>
+        </div>
+      </article>
+
+      <article class="wide" id="residual-ink">
+        <figure>
+          <img src="images/residual-ink.png" alt="Residual Ink, a tactics game on a silk scroll, at the start of the first night.">
+        </figure>
+        <div class="copy">
+          <p class="meta">06 · Web game</p>
+          <h2>Residual Ink</h2>
+          <p>A single-player tactics game played on a silk scroll. You place up to three drops of ink. Strokes that touch combine into moves, then the painting fights back for a round. The silk starts with 32 hit points. Lose the silk and the night is over. Last three nights and you win. A careful run takes about fifteen minutes.</p>
+        </div>
+      </article>
+
+      <article class="phone" id="mahjong">
+        <div class="copy">
+          <p class="meta">07 · Android</p>
+          <h2>Hong Kong Taiwanese Mahjong</h2>
+          <p>A phone app for learning Hong Kong-style Taiwanese mahjong. It teaches the tiles and the flow of a hand, keeps the full fan table, and scores a winning hand from a photo. The app rebuilds the tiles, counts the fan, and explains how the total was reached.</p>
+        </div>
+        <figure>
+          <img src="images/mahjong.png" alt="Hong Kong Taiwanese Mahjong home screen with lessons, the fan table, and photo scoring.">
+        </figure>
+      </article>
+
+      <article class="wide" id="hotel-bank">
+        <figure>
+          <img src="images/hotel-tycoon.png" alt="Hotel Tycoon Bank showing four players' cash and a ledger entry for an auction.">
+        </figure>
+        <div class="copy">
+          <p class="meta">08 · Android</p>
+          <h2>Hotel Tycoon Bank</h2>
+          <p>The banker for a hotel board game. Players and starting cash are set at the opening of a game. From then on, a tap records a payment, runs an auction, or adds a ledger line. Every balance stays on the table, and the cash in play is totaled at the top so the next turn can be checked before it starts.</p>
+        </div>
+      </article>
+
+      <article class="phone" id="storyteller">
+        <div class="copy">
+          <p class="meta">09 · Android</p>
+          <h2>The Storyteller</h2>
+          <p>A host’s companion for a three-hour mystery, Rain Night at the Guild. It holds the script, the cast, the clues, character creation, and the notes for the table. The opening page can be read aloud. A switch hides the host-only notes when the phone is passed across the table.</p>
+        </div>
+        <figure>
+          <img src="images/storyteller.png" alt="The Storyteller open on the scenario Rain Night at the Guild, with a player-safe premise and host-only notes.">
+        </figure>
+      </article>
+
+      <article class="phone" id="calculator">
+        <div class="copy">
+          <p class="meta">10 · Android</p>
+          <h2>Super Calculator</h2>
+          <p>A phone calculator in three parts: everyday arithmetic with a running history, a unit converter, and a currency converter that starts from Hong Kong dollars. The keypad keeps the last results on screen so a chain of sums can be checked without leaving the page.</p>
+        </div>
+        <figure>
+          <img src="images/super-calculator.png" alt="Super Calculator with a history of recent sums above the keypad, and tabs for units and currency.">
+        </figure>
+      </article>
+
+      <article class="popup" id="edge-history">
+        <div class="copy">
+          <p class="meta">11 · Browser extension</p>
+          <h2>Edge History Cleaner</h2>
+          <p>An extension for Microsoft Edge. Paste a URL, choose that exact address or the whole domain, and preview every matching history entry before anything is removed. Deletion clears browsing history only. Cache and cookies stay, and the extension asks for a confirmation first.</p>
+        </div>
+        <figure>
+          <img src="images/edge-history.png" alt="Edge History Cleaner popup with a URL field and a choice between one address and a whole domain.">
+        </figure>
+      </article>
+    </main>
+
+    <footer>
+      <p>Derek · Product Manager · Built in Cursor</p>
+    </footer>
+  </div>
+</body>
+</html>
